@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Secure Notes</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>🔐 Secure Notes</h1>
+    <p id="status" role="status"></p>
+
+    <section id="auth-view" class="panel" hidden>
+      <div class="tabs">
+        <button id="tab-login" class="tab active" type="button">Log in</button>
+        <button id="tab-register" class="tab" type="button">Register</button>
+      </div>
+      <form id="login-form" class="form">
+        <label>Email <input name="email" type="email" autocomplete="email" required /></label>
+        <label>Password <input name="password" type="password" autocomplete="current-password" required /></label>
+        <button type="submit">Log in</button>
+      </form>
+      <form id="register-form" class="form" hidden>
+        <label>Name <input name="name" maxlength="60" autocomplete="name" required /></label>
+        <label>Email <input name="email" type="email" autocomplete="email" required /></label>
+        <label>Password <small>(min 8 characters)</small> <input name="password" type="password" minlength="8" autocomplete="new-password" required /></label>
+        <button type="submit">Create account</button>
+      </form>
+    </section>
+
+    <section id="app-view" class="panel" hidden>
+      <div class="bar">
+        <span>Signed in as <strong id="user-name"></strong></span>
+        <button id="logout-btn" class="secondary" type="button">Log out</button>
+      </div>
+      <p class="muted">These notes are protected: only you can see them.</p>
+      <form id="note-form" class="inline">
+        <input id="note-input" maxlength="500" placeholder="Write a private note..." required />
+        <button type="submit">Add</button>
+      </form>
+      <ul id="notes"></ul>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
