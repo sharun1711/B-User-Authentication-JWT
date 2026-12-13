@@ -1,6 +1,6 @@
 # User Authentication & JWT
 
-Live app: https://YOUR-APP-URL-HERE
+Live app: https://b-user-authentication-jwt.onrender.com
 
 ## What it does
 Users can register, log in and log out. Passwords are hashed with bcrypt, a signed JWT is issued on login and stored in an HTTP-only cookie, and protected routes verify the token. The demo feature is a private notes list: every user only sees their own notes.
